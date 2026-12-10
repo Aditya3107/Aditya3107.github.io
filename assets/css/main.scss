@@ -80,9 +80,13 @@
     display: none;
   }
 
-  // Narrow screens: shorter wording ("Jekyll · GitHub Pages", "Dec 10, 2026") and no star.
+  // Narrow screens: shorter wording ("Jekyll · GitHub Pages", "Dec 10, 2026"), the three parts
+  // grouped in the middle, and extra side padding so nothing sits on a curved screen edge.
   @media (max-width: 767.98px) {
-    gap: 0.5rem;
+    justify-content: center;
+    gap: 0.6rem;
+    padding-inline: 0.75rem;
+    font-size: 0.7rem;
 
     // Size each side to its text (equal halves would truncate the longer one).
     .site-footer-left,
@@ -90,8 +94,7 @@
       flex: 0 1 auto;
     }
 
-    .footer-long,
-    .site-footer-middle {
+    .footer-long {
       display: none;
     }
 
