@@ -6,7 +6,7 @@
 // Local override of al_folio_core 1.0.11 assets/css/main.scss.
 // Only change from upstream: the theme/link/hover colors are set to red.
 // `$purple-color` drives light mode, `$cyan-color` drives dark mode
-// (a lighter red, for contrast on the dark background). The variable names are the theme's.
+// (a soft light red, so it does not overpower the dark background). The variable names are the theme's.
 
 /* Built-in Sass modules you’ll likely use across partials */
 @use "sass:math";
@@ -17,7 +17,7 @@
 @use "variables" with (
   $max-content-width: {{ site.max_width | default:  "930px" }},
   $purple-color: #c62828,
-  $cyan-color: #ef5350
+  $cyan-color: #f28b82
 );
 
 /* Your project partials — convert these files to `@use "variables";`
@@ -40,15 +40,20 @@
 @use "typograms";
 
 // Three-part footer (see _includes/footer.liquid): credits | star | name + last updated.
+// Always a single line, so the fixed footer stays as short as the theme's original.
 .site-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  white-space: nowrap;
 
   .site-footer-left,
   .site-footer-right {
     flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .site-footer-left {
@@ -63,19 +68,27 @@
     flex: 0 0 auto;
   }
 
-  // Phones: two centered lines (credits, then name + date), no star,
-  // so the fixed footer stays within the theme's 70px bottom padding.
-  @media (max-width: 576px) {
-    flex-direction: column;
-    gap: 0;
+  .footer-short {
+    display: none;
+  }
 
+  // Narrow screens: shorter wording ("Jekyll · GitHub Pages", "Dec 10, 2026") and no star.
+  @media (max-width: 767.98px) {
+    gap: 0.5rem;
+
+    // Size each side to its text (equal halves would truncate the longer one).
     .site-footer-left,
     .site-footer-right {
-      text-align: center;
+      flex: 0 1 auto;
     }
 
+    .footer-long,
     .site-footer-middle {
       display: none;
+    }
+
+    .footer-short {
+      display: inline;
     }
   }
 }

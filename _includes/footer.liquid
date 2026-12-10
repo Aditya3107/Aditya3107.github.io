@@ -2,23 +2,29 @@
   Local override of al_folio_core 1.0.11 _includes/footer.liquid.
   Changes from upstream: no "© Copyright" line; three-part layout instead:
   left = credits (Jekyll, GitHub Pages), middle = site.footer_text, right = name | last updated.
+  Always one line; narrow screens get shorter wording (.footer-long / .footer-short).
   Footer layout styles live in assets/css/main.scss.
 {% endcomment %}
 {% capture footer_contents %}
   <div class="site-footer">
     <div class="site-footer-left">
-      Powered by <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a>. Hosted on
-      <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a>.
+      <span class="footer-long">Powered by </span><a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a
+      ><span class="footer-long">. Hosted on </span><span class="footer-short"> · </span
+      ><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a
+      ><span class="footer-long">.</span>
     </div>
     <div class="site-footer-middle">{{ site.footer_text | strip }}</div>
     <div class="site-footer-right">
       {{ site.first_name }}
       {{ site.middle_name }}
       {{ site.last_name }}
-      {% if site.last_updated %}| Last updated: {{ 'now' | date: '%B %d, %Y' }}{% endif %}
-      {% if site.impressum_path %}
+      {%- if site.last_updated %}
+        | <span class="footer-long">Last updated: {{ 'now' | date: '%B %d, %Y' }}</span
+        ><span class="footer-short">{{ 'now' | date: '%b %d, %Y' }}</span>
+      {%- endif %}
+      {%- if site.impressum_path %}
         | <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>
-      {% endif %}
+      {%- endif %}
     </div>
   </div>
 {% endcapture %}
