@@ -1,10 +1,10 @@
 ---
 layout: page
 permalink: /teaching/
-title: teaching
+title: Teaching
 description: Tutorial sessions conducted as part of Research Masters (ReMa) courses.
 nav: true
-nav_order: 6
+nav_order: 5
 ---
 
 ## Radboud University

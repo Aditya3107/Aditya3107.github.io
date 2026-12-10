@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: PhD Researcher · <a href="https://www.ru.nl/en/cls">Center for Language Studies, Radboud University</a>
 

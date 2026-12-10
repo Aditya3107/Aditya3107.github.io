@@ -1,10 +1,10 @@
 ---
 layout: page
-title: projects
+title: Projects
 permalink: /projects/
 description: Research projects I am/was involved in.
 nav: true
-nav_order: 3
+nav_order: 4
 display_categories: [current, past]
 horizontal: false
 ---

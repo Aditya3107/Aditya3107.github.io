@@ -1,7 +1,7 @@
 ---
 layout: default
 permalink: /blog/
-title: blogs
+title: Blog
 nav: true
 nav_order: 7
 pagination:
