@@ -13,11 +13,14 @@ profile:
     <p>Nijmegen, The Netherlands</p>
     <p>aditya[dot]parikh[at]ru[dot]nl</p>
 
-selected_papers: true
+# Rendered in the page body below (not by the theme layout) so the heading can be capitalized.
+selected_papers: false
 social: true # includes social icons at the bottom of the page
 
 announcements:
-  enabled: true # includes a list of news items
+  # Rendered in the page body below (not by the theme layout) so the heading can be capitalized.
+  # scrollable/limit are still read by the theme's news include.
+  enabled: false
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: # leave blank to include all the news in the `_news` folder
 
@@ -31,3 +34,11 @@ I am broadly interested in building robust, interpretable speech systems that ca
 
 
 Feel free to reach out via [email](mailto:aditya.parikh@ru.nl) or connect with me on [LinkedIn](https://www.linkedin.com/in/aditya-parikh/).
+
+<h2><a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a></h2>
+
+{% include news.liquid limit=true %}
+
+<h2><a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected Publications</a></h2>
+
+{% include selected_papers.liquid %}
