@@ -38,3 +38,44 @@
 @use "tabs";
 @use "teachings";
 @use "typograms";
+
+// Three-part footer (see _includes/footer.liquid): credits | star | name + last updated.
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  .site-footer-left,
+  .site-footer-right {
+    flex: 1 1 0;
+  }
+
+  .site-footer-left {
+    text-align: left;
+  }
+
+  .site-footer-right {
+    text-align: right;
+  }
+
+  .site-footer-middle {
+    flex: 0 0 auto;
+  }
+
+  // Phones: two centered lines (credits, then name + date), no star,
+  // so the fixed footer stays within the theme's 70px bottom padding.
+  @media (max-width: 576px) {
+    flex-direction: column;
+    gap: 0;
+
+    .site-footer-left,
+    .site-footer-right {
+      text-align: center;
+    }
+
+    .site-footer-middle {
+      display: none;
+    }
+  }
+}
