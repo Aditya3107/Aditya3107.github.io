@@ -48,6 +48,14 @@
   gap: 1rem;
   white-space: nowrap;
 
+  // The theme colors every div/span with the page text color (`div, span { color: var(--global-text-color) }`),
+  // which is unreadable on the footer bar. Inherit the footer's own text color instead.
+  &,
+  div,
+  span {
+    color: inherit;
+  }
+
   .site-footer-left,
   .site-footer-right {
     flex: 1 1 0;
